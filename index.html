@@ -1,132 +1,73 @@
-'<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06251b">
-<meta name="description" content="Uma árvore de Natal gratuita para enviar mensagens e presentes virtuais.">
-<meta property="og:title" content="Minha Árvore de Natal">
-<meta property="og:description" content="Deixe uma mensagem e um presente virtual nesta árvore de Natal.">
-<meta property="og:type" content="website">
-<title>Minha Árvore — mensagens de Natal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b16">
+<meta name="description" content="Uma árvore de Natal para compartilhar mensagens especiais.">
+<title>Minha Árvore de Natal</title>
 <style>
-:root{--bg:#061d16;--panel:#0b2b20;--panel2:#103729;--gold:#f3cf79;--cream:#fff6df;--muted:#b8cbbd;--line:#315544;--green:#1d6546}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 25%,#174a34 0,#09271d 42%,#04150f 100%);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f3cf79 1px,transparent 1px);background-size:73px 73px,113px 113px;background-position:0 0,32px 48px}
-header{height:70px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #ffffff12;background:#03150f66;backdrop-filter:blur(12px)}
-.brand{font-weight:800;letter-spacing:.2px;font-size:20px;display:flex;align-items:center;gap:10px;color:#fff7e7;text-decoration:none}.brand-mark{color:var(--gold);font-size:25px}
-.top-actions{position:absolute;right:16px;display:flex;gap:9px}.icon-btn{border:1px solid #456553;background:#103326;color:#f8e9c7;border-radius:50%;width:38px;height:38px;font-size:16px;cursor:pointer}
-main{width:min(100% - 24px,510px);margin:25px auto 60px}.panel{background:linear-gradient(160deg,#103426f5,#08251bf5);border:1px solid #45634e;border-radius:22px;padding:17px 20px 20px;box-shadow:0 22px 70px #0008}
-.stage{height:390px;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:17px;background:radial-gradient(ellipse at 50% 78%,#d4a74c2b,transparent 48%),linear-gradient(180deg,#0b3022 0%,#0b281d 70%,#071e16 100%)}.stage:before{content:"";position:absolute;inset:0;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f5d58d 1px,transparent 1px);background-size:61px 61px,97px 97px;background-position:0 0,28px 33px;animation:snow 18s linear infinite}@keyframes snow{to{background-position:0 240px,28px 273px}}
-.stage:after{content:"";position:absolute;bottom:19px;width:210px;height:24px;border-radius:50%;background:#0005;filter:blur(12px)}
-.tree{position:relative;width:250px;height:310px;z-index:1;filter:drop-shadow(0 10px 18px #0007)}
-.tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #176b43;filter:drop-shadow(0 3px 1px #092c1c)}.tier:after{content:"";position:absolute;left:calc(-1 * var(--w));top:calc(var(--h) * .72);width:calc(var(--w) * 2);height:calc(var(--h) * .28);background:linear-gradient(180deg,#2c8a58,#0b482e);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);opacity:.75}
-.t1{--w:48px;--h:83px;top:35px}.t2{--w:79px;--h:105px;top:83px}.t3{--w:112px;--h:118px;top:137px}
-.trunk{position:absolute;top:245px;left:113px;width:25px;height:42px;background:#80502d;border-radius:3px}
-.star{position:absolute;top:4px;left:111px;color:#ffdc79;font-size:35px;text-shadow:0 0 18px #ffcf57;animation:starshine 2.6s ease-in-out infinite alternate}@keyframes starshine{to{filter:brightness(1.5);transform:scale(1.1)}}
-.light{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffda76;box-shadow:0 0 12px 3px #ffda7655;z-index:3;animation:twinkle 1.8s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:.55;transform:scale(.8)}to{opacity:1;transform:scale(1.25);box-shadow:0 0 17px 5px #ffda7680}}
-.ornament{position:absolute;width:14px;height:14px;border-radius:50%;z-index:4;border:1px solid #ffffff77;box-shadow:0 2px 5px #0007}
-.gift-on-tree{position:absolute;z-index:5;font-size:24px;filter:drop-shadow(0 2px 3px #0008)}
-.tree-name{text-align:center;font-size:23px;margin:13px 0 5px;font-weight:800;text-shadow:0 2px 12px #0005}.meta{display:flex;justify-content:center;gap:8px;margin:10px 0 18px;color:#e6d8b7;font-size:13px}.pill{padding:7px 12px;border:1px solid #42634f;border-radius:99px;background:#ffffff08}
-button{font:inherit}.primary{width:100%;border:0;border-radius:13px;padding:15px 18px;background:linear-gradient(135deg,#e7c36f,#c99b45);color:#2b2110;font-weight:800;cursor:pointer;box-shadow:0 5px 18px #d6ad5430}.primary:disabled{opacity:.4;cursor:not-allowed}
-.secondary{border:1px solid #54735d;background:#173b2c;color:#fff0d0;border-radius:12px;padding:11px 14px;cursor:pointer}
-h1,h2{margin:0;font-size:22px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 18px}
-.sheet{display:none;margin-top:15px}.sheet.active{display:block;animation:up .22s ease}@keyframes up{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-.sheet-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}.back{width:37px;height:37px;border:1px solid var(--line);background:#153a2a;color:white;border-radius:50%;font-size:19px;cursor:pointer}
-.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.tab{white-space:nowrap;border:1px solid #42634f;background:#102f22;color:#d7e4d8;border-radius:99px;padding:8px 13px;font-size:12px;cursor:pointer}.tab.active{background:#e3bd69;color:#2c2413;border-color:#e3bd69;font-weight:800}
-.gift-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.gift{min-height:85px;border:1px solid #3b6049;background:#123426;border-radius:13px;color:#fff4dc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}.gift span{font-size:29px}.gift small{font-size:11px;color:#d6dfd3}.gift.selected{outline:2px solid var(--gold);background:#294b32;box-shadow:0 0 0 4px #e3bd6920,0 5px 18px #0004}.gift:hover{border-color:#d9bb72;transform:translateY(-2px)}.gift{transition:transform .15s,border-color .15s,background .15s}
-.free-note{text-align:center;color:#b8d4bb;font-size:12px;margin:12px 0}
-label{display:block;font-size:13px;color:#e8d9b9;margin:13px 0 7px}input,textarea{width:100%;border:1px solid #46634f;border-radius:11px;background:#061e16;color:#fff6df;padding:13px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:125px;resize:vertical}input::placeholder,textarea::placeholder{color:#829b89}
-.checkrow{display:flex;align-items:center;gap:9px;color:#d9e5d8;font-size:13px;margin-top:10px}.checkrow input{width:17px;height:17px;accent-color:#e1bd6b}
-.ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.idea{border:1px solid #42634f;border-radius:99px;background:#153728;color:#dce8dc;padding:7px 10px;font-size:11px;cursor:pointer}
-.counter{text-align:right;color:#a9c0ad;font-size:11px;margin-top:5px}.notice{padding:10px 12px;border-radius:10px;background:#ffffff0c;color:#bcd1c0;font-size:12px;line-height:1.5;margin:13px 0}
-.done{text-align:center;padding:24px 8px}.done .big{font-size:52px}.done h2{margin:10px 0}.hidden{display:none!important}
-footer{text-align:center;color:#8eaa96;font-size:11px;margin:18px 0}
-@media(max-width:380px){.stage{height:345px}.gift-grid{grid-template-columns:repeat(3,1fr)}.panel{padding:13px}}
-</style></head>
+:root{--bg:#061710;--panel:#0d2b20;--panel2:#123a2a;--gold:#f2cf7a;--cream:#fff8e9;--muted:#b8cbbb;--line:#315b45;--red:#bd514b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#1c5037 0,#0a291d 42%,#04120d 100%);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f2cf7a 1px,transparent 1px);background-size:67px 67px,103px 103px;background-position:0 0,31px 42px}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 980px)/2));border-bottom:1px solid #ffffff18;background:#04150fcc;backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}.brand{font-size:18px;font-weight:850;letter-spacing:.2px}.brand span{color:var(--gold);font-size:23px;margin-right:8px}.head-actions{display:flex;gap:8px}.icon-btn{width:40px;height:40px;border:1px solid #52745d;border-radius:13px;background:#123526;color:var(--cream);font-size:17px;cursor:pointer}.icon-btn:hover,.secondary:hover{border-color:var(--gold);background:#1b4732}
+main{width:min(100% - 24px,760px);margin:28px auto 60px}.intro{text-align:center;margin:0 0 20px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800}.intro h1{font-size:clamp(26px,5vw,38px);margin:8px 0 7px}.intro p{color:var(--muted);font-size:14px;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}.panel{background:linear-gradient(155deg,#123b2bf5,#082319f5);border:1px solid #45694f;border-radius:22px;padding:18px;box-shadow:0 24px 70px #0007}.stage{height:430px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #ffffff13;border-radius:17px;background:radial-gradient(ellipse at 50% 80%,#e5bd6330,transparent 48%),linear-gradient(#0d3827,#09271c 75%,#061b13)}.snow{position:absolute;inset:-30px;opacity:.42;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:57px 57px,91px 91px;background-position:0 0,25px 38px;animation:snow 18s linear infinite}@keyframes snow{to{background-position:0 280px,25px 318px}}.tree{position:relative;width:280px;height:350px;z-index:2;filter:drop-shadow(0 12px 18px #0008)}.tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #176b43;filter:drop-shadow(0 3px 1px #062b1b)}.tier:after{content:"";position:absolute;left:calc(var(--w)*-1);top:72%;width:calc(var(--w)*2);height:28%;background:linear-gradient(#31935c,#0b482e);clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);opacity:.8}.t1{--w:52px;--h:90px;top:39px}.t2{--w:91px;--h:117px;top:91px}.t3{--w:130px;--h:137px;top:151px}.trunk{position:absolute;top:277px;left:127px;width:27px;height:48px;background:linear-gradient(90deg,#694025,#a66b3c,#704329);border-radius:3px}.star{position:absolute;top:1px;left:121px;color:#ffe18a;font-size:42px;text-shadow:0 0 22px #ffcf57;animation:shine 2s ease-in-out infinite alternate}@keyframes shine{to{transform:scale(1.12);filter:brightness(1.4)}}.bulb{position:absolute;width:9px;height:9px;border-radius:50%;z-index:4;background:#ffdb7a;box-shadow:0 0 13px 4px #ffdb7a88;animation:blink 1.5s ease-in-out infinite alternate}.bulb:nth-of-type(even){animation-delay:.7s}@keyframes blink{to{opacity:.5;transform:scale(.75)}}.decoration{position:absolute;width:15px;height:15px;border-radius:50%;z-index:5;border:1px solid #ffffff99;box-shadow:0 2px 5px #0008}.tree-gift{position:absolute;z-index:6;font-size:25px;filter:drop-shadow(0 2px 3px #0009);cursor:pointer;animation:pop .25s ease}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}.tree-caption{text-align:center;margin:15px 0 4px;font-size:23px;font-weight:850}.tree-sub{text-align:center;color:var(--muted);font-size:12px;margin:0 0 15px}.stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:15px}.pill{font-size:12px;padding:7px 11px;border:1px solid #496a50;border-radius:30px;background:#ffffff09;color:#e7e6d1}.primary,.secondary{font:inherit;cursor:pointer;transition:.16s}.primary{width:100%;border:0;border-radius:13px;padding:14px 16px;background:linear-gradient(135deg,#f4d98f,#d5a94f);color:#2c2413;font-weight:850;box-shadow:0 5px 18px #d6ad5430}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.primary:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{border:1px solid #54745c;background:#173b2b;color:#fff0d0;border-radius:11px;padding:10px 13px}.side-title{font-size:15px;margin:1px 0 12px}.side-copy{color:var(--muted);font-size:12px;line-height:1.55;margin:0 0 14px}.message-list{display:grid;gap:9px;max-height:390px;overflow:auto}.message-card{border:1px solid #355b43;border-radius:12px;background:#071e16;padding:11px}.message-card strong{font-size:12px;color:var(--gold)}.message-card p{font-size:13px;line-height:1.45;margin:6px 0 0;overflow-wrap:anywhere}.empty{color:#9fb6a3;font-size:12px;line-height:1.5;padding:12px;border:1px dashed #45634d;border-radius:12px;text-align:center}
+.step{display:none}.step.active{display:block;animation:appear .2s ease}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.step-head{display:flex;align-items:center;gap:11px;margin-bottom:15px}.back{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:#153a2a;color:white;font-size:20px;cursor:pointer}.step h2{font-size:20px;margin:0}.hint{font-size:12px;color:var(--muted);margin:4px 0 0}.gift-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.gift{min-height:82px;border:1px solid #3c654a;border-radius:13px;background:#123627;color:#fff4dc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}.gift span{font-size:27px}.gift small{font-size:10px;color:#d5e1d5}.gift.selected{outline:2px solid var(--gold);background:#294b32}.gift:hover{border-color:var(--gold)}label{display:block;font-size:13px;color:#e8d9b9;margin:13px 0 7px}input,textarea{width:100%;border:1px solid #49664f;border-radius:11px;background:#061e16;color:#fff6df;padding:12px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:115px;resize:vertical}input::placeholder,textarea::placeholder{color:#829b89}.check{display:flex;align-items:center;gap:8px;font-size:12px;color:#dce8dc}.check input{width:17px;height:17px;accent-color:#e1bd6b}.counter{text-align:right;color:#a9c0ad;font-size:11px;margin-top:4px}.ideas{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 15px}.idea{border:1px solid #45664d;border-radius:30px;background:#153728;color:#dce8dc;padding:7px 10px;font-size:11px;cursor:pointer}.notice{padding:10px 12px;border-radius:10px;background:#ffffff0c;color:#bcd1c0;font-size:11px;line-height:1.5;margin:12px 0}.success{text-align:center;padding:28px 8px}.success .symbol{font-size:55px}.success h2{margin:8px 0}.success p{font-size:13px;color:var(--muted);line-height:1.5}footer{text-align:center;color:#8eaa96;font-size:11px;margin:22px 0 0}.hidden{display:none!important}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.side-panel{order:2}.stage{height:390px}.message-list{max-height:240px}.intro{margin-top:5px}}@media(max-width:390px){.panel{padding:13px}.stage{height:350px}.tree{transform:scale(.88)}.gift-grid{grid-template-columns:repeat(3,1fr)}header{padding:0 13px}}
+</style>
+</head>
 <body>
-<header><a class="brand" href="#"><span class="brand-mark">✦</span> Minha Árvore</a><div class="top-actions"><button class="icon-btn" id="sound" aria-label="Ativar ou desativar som">♫</button><button class="icon-btn" id="share" aria-label="Compartilhar">↗</button></div></header>
+<header><div class="brand"><span>✦</span>Minha Árvore</div><div class="head-actions"><button class="icon-btn" id="soundToggle" aria-label="Ativar ou desativar áudio" title="Ativar ou desativar áudio">♫</button><button class="icon-btn" id="shareBtn" aria-label="Compartilhar página" title="Compartilhar">↗</button></div></header>
 <main>
-<section class="panel">
- <section id="treeView">
-  <div class="stage"><div class="tree" aria-label="Árvore de Natal decorada">
-   <div class="star">★</div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="trunk"></div>
-   <i class="light" style="top:94px;left:105px"></i><i class="light" style="top:125px;left:65px"></i><i class="light" style="top:145px;left:155px"></i><i class="light" style="top:180px;left:35px"></i><i class="light" style="top:205px;left:190px"></i><i class="light" style="top:225px;left:95px"></i><i class="light" style="top:168px;left:115px"></i>
-   <span class="ornament" style="top:111px;left:125px;background:#c94d43"></span><span class="ornament" style="top:158px;left:82px;background:#e5c16c"></span><span class="ornament" style="top:184px;left:160px;background:#b84a43"></span><span class="ornament" style="top:215px;left:60px;background:#e5c16c"></span><span class="ornament" style="top:226px;left:145px;background:#c94d43"></span><span class="ornament" style="top:140px;left:45px;background:#c94d43"></span>
-   <div id="treeGifts"></div>
-  </div></div>
-  <h1 class="tree-name" id="treeName">Minha Árvore de Natal 🎄</h1>
-  <div class="meta"><span class="pill">🎁 Mensagens: <b id="count">0</b></span><span class="pill">✦ Todos os presentes grátis</span></div>
-  <button class="primary" id="start">Enviar mensagem</button>
- </section>
- <section class="sheet" id="giftStep">
-  <div class="sheet-head"><button class="back" data-back="treeView">←</button><div><h2>Escolher presente</h2><div class="sub" style="margin:3px 0 0">Selecione um enfeite para colocar na árvore</div></div></div>
-  <div class="tabs" id="tabs"></div><div class="gift-grid" id="giftGrid"></div><div class="free-note">✦ Todos os enfeites desta árvore são gratuitos</div>
-  <button class="primary" id="toWrite" disabled>Próximo</button>
- </section>
- <section class="sheet" id="writeStep">
-  <div class="sheet-head"><button class="back" data-back="giftStep">←</button><div><h2>Escreva sua mensagem</h2><div class="sub" style="margin:3px 0 0">Pendure seus votos na árvore</div></div></div>
-  <form id="messageForm">
-   <label for="sender">De:</label><input id="sender" maxlength="35" placeholder="Seu nome (opcional)">
-   <label class="checkrow"><input type="checkbox" id="anonymous"> Esconder meu nome</label>
-   <label for="message">Escreva sua mensagem</label><textarea id="message" maxlength="500" placeholder="Escreva algo especial..." required></textarea>
-   <div class="counter"><span id="chars">0</span> / 500</div>
-   <label>Mensagens prontas</label><div class="tabs" id="ideaTabs"></div><div class="ideas" id="ideas"></div>
-   <div class="notice">Sua mensagem e o presente ficam salvos neste navegador nesta versão gratuita de demonstração.</div>
-   <button class="primary" type="submit">Enviar presente</button>
-  </form>
- </section>
- <section class="sheet" id="doneStep"><div class="done"><div class="big">🎄</div><h2>Presente enviado!</h2><p class="sub">Sua mensagem foi colocada na árvore.</p><button class="primary" id="again">Voltar para a árvore</button></div></section>
+<div class="intro"><div class="eyebrow">Um pequeno gesto, uma grande lembrança</div><h1>Espalhe o espírito do Natal</h1><p>Escolha um enfeite e deixe uma mensagem especial na árvore.</p></div>
+<div class="layout">
+<section class="panel" id="mainPanel">
+<div id="homeView">
+<div class="stage"><div class="snow"></div><div class="tree" id="tree"><div class="star">★</div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="trunk"></div>
+<i class="bulb" style="top:105px;left:133px"></i><i class="bulb" style="top:145px;left:82px"></i><i class="bulb" style="top:164px;left:190px"></i><i class="bulb" style="top:205px;left:45px"></i><i class="bulb" style="top:230px;left:216px"></i><i class="bulb" style="top:250px;left:112px"></i><i class="bulb" style="top:190px;left:145px"></i><i class="bulb" style="top:270px;left:175px"></i>
+<i class="decoration" style="top:125px;left:151px;background:#c94d43"></i><i class="decoration" style="top:173px;left:104px;background:#e5c16c"></i><i class="decoration" style="top:199px;left:188px;background:#b84a43"></i><i class="decoration" style="top:238px;left:70px;background:#e5c16c"></i><i class="decoration" style="top:254px;left:166px;background:#c94d43"></i><i class="decoration" style="top:155px;left:62px;background:#c94d43"></i><div id="treeGifts"></div></div></div>
+<h2 class="tree-caption" id="treeName">Minha Árvore de Natal</h2><p class="tree-sub">Uma árvore cheia de carinho e boas lembranças.</p><div class="stats"><span class="pill">Presentes: <b id="messageCount">0</b></span><span class="pill">Enfeites gratuitos</span></div><button class="primary" id="startBtn">＋ Deixar uma mensagem</button>
+</div>
+<div class="step" id="giftStep"><div class="step-head"><button class="back" data-back="homeView">‹</button><div><h2>Escolha um enfeite</h2><p class="hint">Toque no presente que vai colocar na árvore.</p></div></div><div class="gift-grid" id="giftGrid"></div><button class="primary" id="nextBtn" disabled>Continuar</button></div>
+<div class="step" id="writeStep"><div class="step-head"><button class="back" data-back="giftStep">‹</button><div><h2>Escreva sua mensagem</h2><p class="hint">Deixe um desejo, agradecimento ou lembrança.</p></div></div>
+<form id="messageForm"><label for="sender">Seu nome</label><input id="sender" maxlength="35" placeholder="Como quer ser identificado?" autocomplete="name"><label class="check"><input type="checkbox" id="anonymous"> Enviar sem mostrar meu nome</label><label for="message">Mensagem</label><textarea id="message" maxlength="300" placeholder="Escreva sua mensagem de Natal..." required></textarea><div class="counter"><span id="charCount">0</span>/300</div><label>Ideias rápidas</label><div class="ideas" id="ideas"></div><div class="notice">Nesta versão gratuita, as mensagens ficam salvas somente neste navegador. Para todos os visitantes verem as mesmas mensagens, será necessário conectar um banco de dados.</div><button class="primary" type="submit">Enviar mensagem e presente</button></form></div>
+<div class="step" id="doneStep"><div class="success"><div class="symbol">🎄</div><h2>Mensagem adicionada!</h2><p>Seu presente foi colocado na árvore. Obrigado por compartilhar um pouco de carinho.</p><button class="primary" id="returnBtn">Voltar para a árvore</button></div></div>
 </section>
-<footer>Feito para compartilhar carinho no Natal · 100% gratuito</footer>
+<aside class="panel side-panel"><h3 class="side-title">Mensagens da árvore</h3><p class="side-copy">As mensagens que forem adicionadas neste navegador aparecem aqui. Toque em um presente na árvore para ver a mensagem correspondente.</p><div class="message-list" id="messageList"><div class="empty">Ainda não há mensagens. Seja a primeira pessoa a deixar uma!</div></div></aside>
+</div><footer>Feito para compartilhar carinho · Feliz Natal!</footer>
 </main>
+<audio id="giftAudio" src="gemido-whatsapp.mp3" preload="auto"></audio>
 <script>
 const $=s=>document.querySelector(s);
-const categories={
- "Grátis":[["🎁","Presente"],["🔔","Sino"],["⭐","Estrela"],["❄️","Floco"],["🎀","Laço"],["🧦","Meia"],["🍬","Doce"],["🕯️","Vela"],["🦌","Rena"],["🧸","Ursinho"],["🍭","Pirulito"],["🌟","Brilho"]],
- "Clássicos":[["🔴","Bola vermelha"],["🟡","Bola dourada"],["🟢","Bola verde"],["🪅","Enfeite"],["🪽","Anjo"],["🏠","Casinha"],["🎄","Mini árvore"],["🪄","Varinha"]],
- "Inverno":[["☃️","Boneco de neve"],["⛄","Neve"],["🧤","Luva"],["🧣","Cachecol"],["🛷","Trenó"],["🌨️","Nevasca"],["🐧","Pinguim"],["🧊","Gelo"]]
-};
-let chosen=null, chosenCategory="Grátis";
-const messages=JSON.parse(localStorage.getItem("minha-arvore-msgs")||"[]");
-function show(id){document.querySelectorAll(".sheet").forEach(x=>x.classList.remove("active"));$("#treeView").classList.toggle("hidden",id!=="treeView");if(id!=="treeView")$("#"+id).classList.add("active")}
-function renderTabs(){ $("#tabs").innerHTML=Object.keys(categories).map(c=>`<button class="tab ${c===chosenCategory?"active":""}" data-cat="${c}">${c}</button>`).join("");}
-function renderGifts(){renderTabs();$("#giftGrid").innerHTML=categories[chosenCategory].map(([e,n])=>`<button class="gift ${chosen===e?"selected":""}" data-gift="${e}"><span>${e}</span><small>${n}</small></button>`).join("");}
-$("#start").onclick=()=>{chosen=null;$("#toWrite").disabled=true;show("giftStep");renderGifts()};
-$("#tabs").onclick=e=>{let b=e.target.closest("[data-cat]");if(b){chosenCategory=b.dataset.cat;renderGifts()}};
-$("#giftGrid").onclick=e=>{let b=e.target.closest("[data-gift]");if(b){chosen=b.dataset.gift;$("#toWrite").disabled=false;renderGifts()}};
-$("#toWrite").onclick=()=>show("writeStep");
-document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>show(b.dataset.back));
-$("#message").oninput=()=>$("#chars").textContent=$("#message").value.length;
-const ideaGroups={"Amigos":["Que seu Natal seja cheio de alegria!","Obrigado por estar sempre comigo!","Que venham muitos momentos incríveis!"],"Amor":["Você deixa meus dias mais especiais. ❤️","Que nunca faltem carinho e motivos para sorrir!"],"Família":["Nossa família é meu maior presente!","Muita paz, saúde e união para nós!"],"Engraçadas":["Que o Papai Noel traga presentes e boletos pagos! 😂","Prometo me comportar... talvez!"],"Curtas":["Feliz Natal! 🎄","Muita luz e alegria!","Tudo de bom para você!"],"Elogios":["Você é uma pessoa muito especial!","Sua amizade ilumina tudo!"],"Do coração":["Que seus sonhos floresçam neste novo ano.","Desejo paz, amor e esperança!"]};
-let ideaGroup="Amigos";
-$("#ideaTabs").innerHTML=Object.keys(ideaGroups).map((x,i)=>`<button class="tab ${i===0?"active":""}" data-idea="${x}">${x}</button>`).join("");
-function renderIdeas(){$("#ideas").innerHTML=ideaGroups[ideaGroup].map(x=>`<button type="button" class="idea">${x}</button>`).join("")}
-renderIdeas();
-$("#ideaTabs").onclick=e=>{let b=e.target.closest("[data-idea]");if(b){ideaGroup=b.dataset.idea;document.querySelectorAll("[data-idea]").forEach(x=>x.classList.toggle("active",x===b));renderIdeas()}};
-$("#ideas").onclick=e=>{let b=e.target.closest(".idea");if(b){$("#message").value=b.textContent.slice(0,500);$("#chars").textContent=$("#message").value.length}};
-$("#messageForm").onsubmit=e=>{e.preventDefault();let msg={sender:$("#anonymous").checked?"Anônimo":($("#sender").value.trim()||"Alguém especial"),message:$("#message").value.trim(),gift:chosen,created:Date.now()};if(!msg.message)return;messages.push(msg);localStorage.setItem("minha-arvore-msgs",JSON.stringify(messages));$("#count").textContent=messages.length;playSuccessChime();const g=document.createElement("span");g.className="gift-on-tree";g.textContent=chosen;g.style.left=(Math.random()*155+40)+"px";g.style.top=(Math.random()*155+85)+"px";$("#treeGifts").append(g);show("doneStep")};
-$("#again").onclick=()=>{show("treeView");$("#messageForm").reset();$("#chars").textContent="0"};
-$("#share").onclick=async()=>{let data={title:"Minha Árvore de Natal",text:"Deixe uma mensagem na minha árvore!",url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert("Link copiado!")}}catch(e){}};
-let soundEnabled=true;
-function playSuccessChime(){
- if(!soundEnabled)return;
- try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)return;
-  const ctx=new AudioCtx(), now=ctx.currentTime;
-  [[659.25,0],[783.99,.16],[987.77,.32],[1318.51,.50]].forEach(([freq,delay])=>{
-   const osc=ctx.createOscillator(), gain=ctx.createGain();
-   osc.type="sine";osc.frequency.setValueAtTime(freq,now+delay);
-   gain.gain.setValueAtTime(.0001,now+delay);
-   gain.gain.exponentialRampToValueAtTime(.12,now+delay+.025);
-   gain.gain.exponentialRampToValueAtTime(.0001,now+delay+.34);
-   osc.connect(gain);gain.connect(ctx.destination);
-   osc.start(now+delay);osc.stop(now+delay+.36);
-  });
-  setTimeout(()=>ctx.close(),1300);
- }catch(err){}
+const STORAGE_KEY='minha-arvore-mensagens-v3';
+const gifts=[['🎁','Presente'],['🔔','Sino'],['⭐','Estrela'],['❄️','Floco de neve'],['🎀','Laço'],['🧦','Meia'],['🍬','Doce'],['🕯️','Vela'],['🦌','Rena'],['🧸','Ursinho'],['🍭','Pirulito'],['🌟','Brilho'],['🔴','Bola vermelha'],['🟡','Bola dourada'],['🟢','Bola verde'],['☃️','Boneco de neve']];
+const suggestions=['Feliz Natal! Que seu dia seja cheio de alegria.','Que nunca faltem paz, saúde e amor!','Obrigado por fazer parte da minha vida.','Que todos os seus sonhos se realizem!','Você é uma pessoa muito especial.','Muita luz e felicidade neste Natal!'];
+let selectedGift=null;
+let messages=[];
+try{messages=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(!Array.isArray(messages))messages=[]}catch(e){messages=[]}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(messages))}catch(e){alert('Não foi possível salvar neste navegador.')}}
+function showStep(id){$('#homeView').classList.toggle('hidden',id!=='homeView');document.querySelectorAll('.step').forEach(el=>el.classList.toggle('active',el.id===id));}
+function renderGiftOptions(){$('#giftGrid').innerHTML=gifts.map(([emoji,name])=>`<button type="button" class="gift ${selectedGift===emoji?'selected':''}" data-gift="${emoji}"><span>${emoji}</span><small>${name}</small></button>`).join('')}
+function renderMessages(){
+ $('#messageCount').textContent=messages.length;
+ $('#messageList').innerHTML=messages.length?messages.slice().reverse().map((m,i)=>`<article class="message-card"><strong>${escapeHTML(m.sender||'Alguém especial')} · ${m.gift}</strong><p>${escapeHTML(m.message)}</p></article>`).join(''):'<div class="empty">Ainda não há mensagens. Seja a primeira pessoa a deixar uma!</div>';
+ $('#treeGifts').innerHTML='';
+ messages.forEach((m,index)=>{const item=document.createElement('button');item.type='button';item.className='tree-gift';item.textContent=m.gift;item.title='Ver mensagem de '+(m.sender||'Alguém especial');item.setAttribute('aria-label','Ver mensagem de '+(m.sender||'Alguém especial'));item.style.left=(30+(index*47)%205)+'px';item.style.top=(105+(index*37)%170)+'px';item.addEventListener('click',()=>alert((m.sender||'Alguém especial')+' escreveu:\n\n'+m.message));$('#treeGifts').appendChild(item)});
 }
-$("#sound").onclick=()=>{soundEnabled=!soundEnabled;$("#sound").textContent=soundEnabled?"♫":"♪̸";$("#sound").title=soundEnabled?"Som ativado":"Som desativado"};
-$("#count").textContent=messages.length;
-messages.slice(-12).forEach(m=>{let g=document.createElement("span");g.className="gift-on-tree";g.textContent=m.gift;g.style.left=(Math.random()*155+40)+"px";g.style.top=(Math.random()*155+85)+"px";$("#treeGifts").append(g)});
-</script></body></html>
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function playOriginalAudio(){const audio=$('#giftAudio');audio.currentTime=0;const result=audio.play();if(result&&typeof result.catch==='function')result.catch(()=>{alert('O áudio não tocou. Confira se o arquivo gemido-whatsapp.mp3 está na mesma pasta do index.html no GitHub.')})}
+$('#startBtn').addEventListener('click',()=>{selectedGift=null;$('#nextBtn').disabled=true;renderGiftOptions();showStep('giftStep')});
+$('#giftGrid').addEventListener('click',e=>{const btn=e.target.closest('[data-gift]');if(!btn)return;selectedGift=btn.dataset.gift;renderGiftOptions();$('#nextBtn').disabled=false});
+$('#nextBtn').addEventListener('click',()=>{if(selectedGift)showStep('writeStep')});
+document.querySelectorAll('[data-back]').forEach(btn=>btn.addEventListener('click',()=>showStep(btn.dataset.back)));
+$('#ideas').innerHTML=suggestions.map(text=>`<button class="idea" type="button">${escapeHTML(text)}</button>`).join('');
+$('#ideas').addEventListener('click',e=>{const btn=e.target.closest('.idea');if(!btn)return;$('#message').value=btn.textContent;$('#charCount').textContent=btn.textContent.length});
+$('#message').addEventListener('input',()=>$('#charCount').textContent=$('#message').value.length);
+$('#messageForm').addEventListener('submit',e=>{e.preventDefault();const text=$('#message').value.trim();if(!text){$('#message').focus();return}const sender=$('#anonymous').checked?'Anônimo':($('#sender').value.trim()||'Alguém especial');messages.push({sender,message:text,gift:selectedGift||'🎁',created:Date.now()});save();renderMessages();playOriginalAudio();$('#messageForm').reset();$('#charCount').textContent='0';showStep('doneStep')});
+$('#returnBtn').addEventListener('click',()=>showStep('homeView'));
+$('#soundToggle').addEventListener('click',()=>{const audio=$('#giftAudio');if(!audio.paused){audio.pause();$('#soundToggle').textContent='♫';return}audio.currentTime=0;audio.play().then(()=>$('#soundToggle').textContent='Ⅱ').catch(()=>alert('Não encontrei o áudio. Confira se gemido-whatsapp.mp3 está junto do index.html.'))});
+$('#giftAudio').addEventListener('ended',()=>$('#soundToggle').textContent='♫');
+$('#shareBtn').addEventListener('click',async()=>{const data={title:'Minha Árvore de Natal',text:'Deixe uma mensagem na minha árvore de Natal!',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);alert('Link copiado!')}else{prompt('Copie o link da árvore:',location.href)}}catch(e){}});
+renderMessages();
+</script>
+</body>
+</html>
